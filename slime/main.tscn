@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bo00sn3dw1jok"]
+
+[ext_resource type="Script" uid="uid://cw25kimtsypqc" path="res://player.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://drrd2k3s5r12c" path="res://slime.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(800, 50)
+
+[sub_resource type="RectangleShape2D" id="PlayerShape"]
+size = Vector2(28, 36)
+
+[node name="Main" type="Node2D" unique_id=1678787989]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1678328482]
+position = Vector2(400, 425)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=657510115]
+shape = SubResource("FloorShape")
+
+[node name="ColorRect" type="ColorRect" parent="Floor/CollisionShape2D" unique_id=1467263298]
+offset_left = -399.0
+offset_top = -25.0
+offset_right = 400.0
+offset_bottom = 25.0
+
+[node name="Slime1" parent="." unique_id=553163804 instance=ExtResource("2")]
+position = Vector2(330, 400)
+
+[node name="Slime2" parent="." unique_id=1392137603 instance=ExtResource("2")]
+position = Vector2(570, 400)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1504912401]
+position = Vector2(100, 380)
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1944603479]
+shape = SubResource("PlayerShape")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=532829763]
+offset_left = -21.0
+offset_top = -21.0
+offset_right = 19.0
+offset_bottom = 19.0
